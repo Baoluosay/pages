@@ -180,7 +180,7 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
         <label>方便的地點<span class="req">*</span></label>
         <div class="chips-opt" id="cityChips">
           <button type="button" data-v="台北車站附近">台北車站附近</button>
-          <button type="button" data-v="台中烏日高鐵">台中烏日高鐵</button>
+          <button type="button" data-v="興富發博克萊">興富發博克萊</button>
           <button type="button" data-v="高雄左營高鐵">高雄左營高鐵</button>
         </div>
         <input id="city" name="city" type="hidden">
@@ -617,7 +617,7 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
     return ($('city') && $('city').value) || '';
   }
   function needsTravelBuffer() {
-    return state.mode === 'inperson' && !!selectedCity() && !/台中|臺中/.test(selectedCity());
+    return state.mode === 'inperson' && !!selectedCity() && !/台中|臺中|興富發博克萊|博克萊/.test(selectedCity());
   }
   function dayHours(day) {
     if (!day) return [];
