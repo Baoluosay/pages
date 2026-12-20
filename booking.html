@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一對一資產健檢預約｜保羅 · 被動收入研究所</title>
+<meta name="description" content="預約一小時的一對一資產健檢，和保羅一起整理收入、負債、資產與每月現金流。線上（Google Meet）或面談皆可。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="一對一資產健檢預約｜保羅 · 被動收入研究所">
+<meta property="og:description" content="預約一小時的一對一資產健檢，一起整理收入、負債、資產與每月現金流。線上（Google Meet）或面談皆可。">
+<meta property="og:url" content="https://baoluosay.github.io/pages/booking.html">
+<meta property="og:locale" content="zh_TW">
+<link rel="canonical" href="https://baoluosay.github.io/pages/booking.html">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#C38A35;--accent2:#E9B65B;--bg:#F7F3EA;--card:#fff;--ink:#2B271F;--dim:#716A5E;--line:#E8E1D5;--dark:#171A1C;--err:#B3402B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 'Noto Sans TC',-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;padding-bottom:env(safe-area-inset-bottom);max-width:100%;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 56px;min-width:0;width:100%}
+.hero{background:radial-gradient(ellipse at 80% 0,#f1dfc0 0,transparent 55%),linear-gradient(120deg,#fbf8f1,#f0e9dd);border-bottom:1px solid var(--line);margin:0 -16px 18px;padding:30px 16px 26px}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.hero-head{min-width:0}
+.hero-avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 15%;flex:none;border:2.5px solid #e2ca9d;box-shadow:0 6px 18px #5d49261f}
+.hero-done{text-align:center;padding:22px 16px}
+.hero-done h1{margin:0;font-size:clamp(22px,6vw,28px)}
+.eyebrow{font:800 11px Inter,sans-serif;letter-spacing:.19em;color:#a66f22}
+h1{font:900 clamp(26px,7.5vw,34px)/1.4 'Noto Serif TC',serif;margin:10px 0 10px;letter-spacing:-.02em}
+.desc{color:#665e53;font-size:14.5px;margin:0 0 10px}
+.desc p{margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-block;border:1px solid #e2ca9d;background:#fff9ec;color:#926123;border-radius:30px;padding:3px 12px;font-size:12px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;box-shadow:0 12px 40px #5d49260a;margin-bottom:16px;min-width:0;max-width:100%}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.step b{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#20170a;display:grid;place-items:center;font:800 13px Inter,sans-serif;flex:none}
+.step h2{font:900 18px/1.4 'Noto Serif TC',serif;margin:0}
+.hint,.fine{color:var(--dim);font-size:12px;line-height:1.8}
+.hint{margin:-6px 0 12px}
+/* date / slots */
+.dates{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.dates::-webkit-scrollbar{height:4px}.dates::-webkit-scrollbar-thumb{background:#e0d3b9;border-radius:4px}
+.date{flex:none;width:62px;border:1px solid #e6dccd;background:#fff;border-radius:14px;padding:8px 0 7px;text-align:center;scroll-snap-align:start;line-height:1.3;transition:.15s}
+.date .w{font-size:12px;color:var(--dim)}
+.date .d{font:800 20px Inter,sans-serif}
+.date .m{font-size:11px;color:var(--dim)}
+.date .n{font-size:10.5px;color:#926123;font-weight:700;margin-top:2px}
+.date.active{border:2px solid var(--accent);background:#fffaed;padding:7px 0 6px}
+.date.off{opacity:.38;pointer-events:none;background:#f6f2ea}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.slot{border:1px solid #e6dccd;background:#fff;border-radius:12px;padding:12px 0;font:800 16px Inter,sans-serif;transition:.15s}
+.slot small{display:block;font:500 11px 'Noto Sans TC',sans-serif;color:var(--dim)}
+.slot.active{border:2px solid var(--accent);background:#fffaed;padding:11px 0}
+.empty{color:var(--dim);text-align:center;padding:18px 6px;font-size:14px}
+.sel{margin-top:14px;padding:11px 14px;background:#f9f2e6;border-left:3px solid var(--accent);border-radius:8px;font-size:13.5px;color:#685536}
+/* site-like form */
+.subhead{margin:22px 0 12px;font-size:18px;font-weight:900}
+.alert{padding:13px 16px;border-left:3px solid var(--accent);background:#f9f2e6;border-radius:8px;font-size:13px;color:#685536;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:17px}
+.field>label,.field>.lab{font-size:13px;font-weight:800;line-height:1.65}
+.req{color:var(--err);margin-left:2px}
+.field small{color:var(--dim);font-size:11px;font-weight:400}
+.income-type-lab{margin-top:10px}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea{
+  width:100%;min-width:0;background:#faf8f4;color:var(--ink);border:1px solid #dfd8ca;border-radius:10px;padding:10px 12px;font-size:16px;outline-color:var(--accent);-webkit-appearance:none}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+.grid-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+.grid-form>.field,.cards>.choice,.stats>.stat,.seg>button,.slots>.slot{min-width:0}
+.grid-form .span2,.span2{grid-column:1/-1}
+.dual{display:flex;gap:10px;align-items:center;width:100%;min-width:0}
+.dual input[type=range]{flex:1;min-width:35px;accent-color:var(--accent);padding:0;cursor:pointer;background:transparent}
+.amt{display:flex;align-items:center;gap:6px;min-width:0;width:100%;max-width:100%}
+.dual .amt{width:148px;flex:none}
+.amt input{flex:1;min-width:0;width:100%;max-width:100%;text-align:right;font-size:16px}
+.unit{flex:none;font-weight:800;color:#926123;font-size:13px;white-space:nowrap}
+.chips-opt{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.chips-opt button{border:1px solid #e2ca9d;background:#fff9ec;color:#7d5319;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:700;line-height:1.3}
+.chips-opt button.active{background:var(--accent);color:#20170a;border-color:var(--accent)}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg button,.choice{border:1px solid #e6dccd;background:#fff;border-radius:14px;padding:12px 10px;font-weight:700;font-size:14px;text-align:center;line-height:1.4;transition:.15s}
+.seg button small,.choice small{display:block;font-weight:400;font-size:11.5px;color:var(--dim)}
+.seg button.active,.choice.active{border:2px solid var(--accent);background:#fffaed;padding:11px 9px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.choice{text-align:left;padding:14px 14px;border-radius:15px}
+.choice b{display:block;font-size:15px}
+.choice.active{padding:13px 13px;transform:none}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 8px}
+.stat{padding:13px 16px;border-radius:12px;background:#f8f5ee}
+.stat strong{display:block;font-size:18px;color:#996b29;line-height:1.35}
+.stat small{font-size:12px;color:var(--dim)}
+.result{background:linear-gradient(150deg,#201c17,#373027);color:#f4eee2;border-radius:19px;padding:20px 22px;margin:4px 0 18px}
+.result .muted{color:#c8ba9f}
+.result .big{color:#f6c06d;font-size:clamp(26px,7vw,36px);font-weight:900;line-height:1.35}
+.bar{display:flex;overflow:hidden;border-radius:99px;height:14px;background:#3a342c;margin:16px 0 12px}
+.bar>span{height:100%;min-width:0;transition:width .2s}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#c8ba9f}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.hp{position:absolute;left:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:15px 20px;border-radius:99px;background:var(--accent);color:#20170a;border:1px solid var(--accent);font-weight:900;font-size:16px;margin-top:6px}
+.btn:disabled{opacity:.55}
+.err{background:#fcefe9;border-left:3px solid var(--err);color:#7a2c1c;border-radius:8px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}
+.retry{display:inline-block;margin-top:8px;border:1px solid #d7c8ac;background:#fffaf1;border-radius:30px;padding:8px 16px;font-weight:800;color:#6d5028;font-size:13px}
+.hidden{display:none!important}
+.sk{height:62px;border-radius:14px;background:linear-gradient(90deg,#efe8da,#f8f4ea,#efe8da);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.done{text-align:center}
+.tick{width:58px;height:58px;border-radius:50%;background:var(--accent);color:#20170a;display:grid;place-items:center;font-size:30px;font-weight:900;margin:6px auto 12px}
+.done h2{font:900 24px/1.4 'Noto Serif TC',serif;margin:0 0 6px}
+.when{display:inline-block;background:#fff9ec;border:1px solid #e2ca9d;color:#7d5319;font-weight:800;border-radius:14px;padding:10px 18px;margin:8px 0 16px}
+.done-contact{text-align:left;background:#f8f5ee;border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14px;color:#4b443a}
+.done-contact div{line-height:1.7}
+.msg{text-align:left;color:#4b443a;font-size:14.5px}
+.msg p{margin:0 0 12px}
+.sign{font-weight:700;color:#7d5319}
+.red-hl{color:#c0392b;font-weight:700}
+.meet{display:inline-block;margin:2px 0 14px;color:#7d5319;font-weight:700;word-break:break-all}
+.ig-cta{margin-top:18px;padding:16px 18px;background:#fff9ec;border:1px solid #e2ca9d;border-radius:14px;text-align:center}
+.ig-cta p{margin:0 0 12px;color:#4b443a;font-size:14.5px;font-weight:700;line-height:1.6}
+.ig-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:99px;background:var(--accent);color:#20170a;font-weight:900;font-size:14.5px;text-decoration:none}
+footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
+@media(max-width:640px){
+  .grid-form,.cards{grid-template-columns:minmax(0,1fr)}
+  .dual .amt{width:auto;flex:1 1 42%;max-width:100%;min-width:0}
+  .chips-opt,.chips{flex-wrap:wrap;max-width:100%}
+  .hero-avatar{width:64px;height:64px}
+  .card{padding:18px 16px}
+  .stat strong{font-size:16px}
+  input[type=text],input[type=tel],input[type=email],input[type=number],textarea{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero" id="heroForm">
+    <div class="hero-top">
+      <div class="hero-head">
+        <div class="eyebrow">保羅 · 被動收入研究所</div>
+        <h1>一對一資產健檢</h1>
+      </div>
+      <img class="hero-avatar" src="data:image/jpeg;base64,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" alt="保羅">
+    </div>
+    <div class="desc">
+      <p>這是一小時的一對一資產健檢。我們會一起把收入、負債、資產和每月現金流整理清楚：錢最後留下多少、房屋淨值和手上的現金差在哪，再找你最想釐清的問題。線上（Google Meet）或面談都可以。</p>
+      <p>請先留下聯絡方式、再填財務現況，最後再選方便的時段。</p>
+      <p>所有資訊僅供諮詢使用，不會外流<br>所有內容以及金融工具都遵守<strong class="red-hl">台灣金管會合法合規</strong></p>
+    </div>
+    <div class="chips"><span class="pill">一次 1 小時</span><span class="pill">線上或面談</span><span class="pill">台北時間</span></div>
+  </header>
+
+  <header class="hero hero-done hidden" id="heroDone"><h1>請截圖保存此畫面</h1></header>
+
+  <main id="booking">
+    <form id="form" novalidate autocomplete="on">
+    <section class="card">
+      <div class="step"><b>1</b><h2>留下聯絡方式</h2></div>
+      <div class="field"><label for="name">姓名<span class="req">*</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="lineId">Line ID<span class="req">*</span></label>
+        <input id="lineId" name="lineId" type="text" autocomplete="username" placeholder="例如 baoluosay" required></div>
+      <div class="field"><label for="residence">所在縣市<span class="req">*</span></label>
+        <input id="residence" name="residence" type="text" autocomplete="address-level1" placeholder="例如：台中市" required></div>
+      <div class="field"><label for="occupation">職業別<span class="req">*</span></label>
+        <input id="occupation" name="occupation" type="text" autocomplete="organization-title" placeholder="例如：上班族、自營商、業務、公務員" required></div>
+      <div class="field"><label for="email">Email<span class="req">*</span></label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+        <small>行事曆邀請（含 Google Meet 連結）會寄到這個信箱。</small></div>
+
+      <div class="step" style="margin-top:8px"><b>2</b><h2>先讓我了解你的狀況</h2></div>
+      <div class="alert">先把目前知道的資料寫下來，不確定的欄位可以先留白。房屋淨值和手上的現金是兩回事。金額可點預設範圍，或直接輸入數字（元；資產欄位用萬）。不要填身分證字號、銀行帳號或保單號碼。</div>
+
+      <h3 class="subhead">諮詢方式</h3>
+      <div class="field"><div class="lab">想線上（Google Meet）還是面談？若面談，請選一個方便的地點。<span class="req">*</span></div>
+        <div class="seg" id="mode">
+          <button type="button" data-v="online" class="active">線上<small>Google Meet</small></button>
+          <button type="button" data-v="inperson">面談<small>三個地點可選</small></button>
+        </div>
+      </div>
+      <div class="field hidden" id="cityBox">
+        <label>方便的地點<span class="req">*</span></label>
+        <div class="chips-opt" id="cityChips">
+          <button type="button" data-v="台北車站附近">台北車站附近</button>
+          <button type="button" data-v="台中烏日高鐵">台中烏日高鐵</button>
+          <button type="button" data-v="高雄左營高鐵">高雄左營高鐵</button>
+        </div>
+        <input id="city" name="city" type="hidden">
+      </div>
+
+      <h3 class="subhead">每月現金流</h3>
+      <p class="fine">你每個月賺的錢，最後留下多少？生活費不含貸款還款，避免重複計算。可點範圍，也可直接輸入金額（支援 8萬）。沒有該項可填 0。</p>
+
+      <div class="field" id="f-income">
+        <label for="income">每月實際收入</label>
+        <div class="chips-opt" data-range="income"></div>
+        <div class="dual">
+          <input type="range" min="0" max="500000" step="1000" id="income-range" value="0" aria-label="每月實際收入滑桿">
+          <div class="amt"><input id="income" type="text" inputmode="decimal" placeholder="可留白" aria-label="每月實際收入金額"><span class="unit">元</span></div>
+        </div>
+        <small>0 ～ NT$ 500,000</small>
+        <label class="income-type-lab">收入形式</label>
+        <div class="chips-opt" id="incomeTypeChips">
+          <button type="button" data-v="有公司薪轉紀錄">有公司薪轉紀錄</button>
+          <button type="button" data-v="純收現金">純收現金</button>
+        </div>
+      </div>
+      <div class="field" id="f-living">
+        <label for="living">每月生活費（不含還款）</label>
+        <div class="chips-opt" data-range="living"></div>
+        <div class="dual">
+          <input type="range" min="0" max="300000" step="1000" id="living-range" value="0" aria-label="每月生活費滑桿">
+          <div class="amt"><input id="living" type="text" inputmode="decimal" placeholder="可留白" aria-label="每月生活費金額"><span class="unit">元</span></div>
+        </div>
+        <small>0 ～ NT$ 300,000</small>
+      </div>
+      <div class="field" id="f-repay">
+        <label for="repay">每月貸款還款</label>
+        <div class="chips-opt" data-range="repay"></div>
+        <div class="dual">
+          <input type="range" min="0" max="300000" step="1000" id="repay-range" value="0" aria-label="每月貸款還款滑桿">
+          <div class="amt"><input id="repay" type="text" inputmode="decimal" placeholder="可留白" aria-label="每月貸款還款金額"><span class="unit">元</span></div>
+        </div>
+        <small>0 ～ NT$ 300,000</small>
+      </div>
+      <div class="result">
+        <div class="eyebrow">YOUR MONTHLY SPACE</div>
+        <div class="muted">每月可自由運用</div>
+        <div class="big" id="monthly-free">NT$ —</div>
+        <p id="monthly-hint" class="muted"></p>
+        <div class="bar"><span id="bar-spend" style="background:#C48A38"></span><span id="bar-free" style="background:#8DAD86"></span></div>
+        <div class="legend"><span><b style="background:#C48A38"></b>生活費＋還款</span><span><b style="background:#8DAD86"></b>剩餘</span></div>
+        <p class="fine" style="color:#c9bda8">這是依已填項目的預算估算，不是帳戶餘額或銀行核貸額度。</p>
+      </div>
+      <div class="field">
+        <label>若方便，也可點一下目前留下的狀況</label>
+        <div class="chips-opt" id="leftoverNote">
+          <button type="button" data-v="幾乎沒留下">幾乎沒留下</button>
+          <button type="button" data-v="有一些剩餘">有一些剩餘</button>
+          <button type="button" data-v="還能留下不少">還能留下不少</button>
+        </div>
+      </div>
+
+      <h3 class="subhead">資產與負債</h3>
+      <p class="fine">填的負債是未清償餘額，不是每月繳款。有房子的話，房屋淨值（估計市值減剩餘房貸）會自動算出來。單位是「萬」；不確定的先留白。</p>
+      <div class="grid-form">
+        <div class="field"><label for="house">房屋估計市值</label>
+          <div class="amt"><input id="house" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div>
+          <small id="house-hint">例如 1,500 萬</small></div>
+        <div class="field"><label for="mortgage">剩餘房貸本金</label>
+          <div class="amt"><input id="mortgage" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div>
+          <small id="mortgage-hint">未清償的本金</small></div>
+        <div class="field span2"><label for="houseDetail">房屋地區／屋齡</label>
+          <input id="houseDetail" type="text" placeholder="可留白，例如：台中／20 年"></div>
+      </div>
+      <div class="field">
+        <label>房屋淨值大概落在哪個範圍？也可只點範圍、不填精確金額</label>
+        <div class="chips-opt" id="equityChips"></div>
+      </div>
+      <div class="grid-form">
+        <div class="field"><label for="deposit">銀行存款</label>
+          <div class="amt"><input id="deposit" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div></div>
+        <div class="field"><label for="stocks">股票／ETF／基金估值</label>
+          <div class="amt"><input id="stocks" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div></div>
+        <div class="field"><label for="policy">保單現金價值（如適用）</label>
+          <div class="amt"><input id="policy" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div>
+          <small>填價值即可，不要填保單號碼</small></div>
+        <div class="field"><label for="otherAsset">其他資產</label>
+          <div class="amt"><input id="otherAsset" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div></div>
+        <div class="field"><label for="personalLoan">信貸餘額</label>
+          <div class="amt"><input id="personalLoan" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div></div>
+        <div class="field"><label for="carLoan">車貸餘額</label>
+          <div class="amt"><input id="carLoan" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div></div>
+        <div class="field"><label for="cardDebt">卡債未清餘額</label>
+          <div class="amt"><input id="cardDebt" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div></div>
+        <div class="field"><label for="otherDebt">其他貸款餘額</label>
+          <div class="amt"><input id="otherDebt" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>已填資產估值合計</small><strong id="asset-total">—</strong></div>
+        <div class="stat"><small>已填負債餘額合計</small><strong id="debt-total">—</strong></div>
+        <div class="stat"><small>估計淨資產</small><strong id="net-worth">—</strong></div>
+        <div class="stat"><small>估計房屋淨值</small><strong id="home-equity">—</strong></div>
+      </div>
+      <p class="fine">以上只統計已填項目；估值不等於可直接動用的現金，也不代表銀行鑑價。</p>
+
+      <h3 class="subhead">你現在最想釐清的一個財務問題<span class="req">*</span></h3>
+      <p class="fine">你是想降低貸款壓力、增加現金流，還是重新安排資產？先選一個方向，再用一句話補充就好。</p>
+      <div class="cards" id="concernCards">
+        <button type="button" class="choice" data-v="降低貸款壓力"><b>降低貸款壓力</b><small>先把還款能力和現金流攤開</small></button>
+        <button type="button" class="choice" data-v="增加現金流"><b>增加現金流</b><small>看每個月真正留下多少</small></button>
+        <button type="button" class="choice" data-v="重新安排資產"><b>重新安排資產</b><small>房屋淨值和手上的現金是兩回事</small></button>
+        <button type="button" class="choice" data-v="其他"><b>其他</b><small>用下面一句話說明</small></button>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="concernText">用一句話講就好（可留白）</label>
+        <textarea id="concernText" rows="2" placeholder="例如：想知道我的房屋淨值和現金流可以怎麼安排"></textarea>
+      </div>
+      <div class="field">
+        <label>家裡共同決定財務的人（可複選）</label>
+        <div class="chips-opt" id="decisionChips">
+          <button type="button" data-v="先生">先生</button>
+          <button type="button" data-v="太太">太太</button>
+          <button type="button" data-v="爸爸">爸爸</button>
+          <button type="button" data-v="媽媽">媽媽</button>
+          <button type="button" data-v="無">無</button>
+        </div>
+        <small>財務諮詢是非常嚴謹的，為了減少溝通成本，建議帶有決定權的家人一起聽，若是自己決定的話就填無</small>
+      </div>
+    </section>
+
+    <section class="card" id="slotSection">
+      <div class="step"><b>3</b><h2>選日期與時段</h2></div>
+      <div id="loading"><div class="sk"></div></div>
+      <div id="loadErr" class="err hidden">讀取時段失敗，請再試一次。<br>
+        <button type="button" class="retry" id="retrySlots">再試一次</button>
+      </div>
+      <div id="dates" class="dates hidden" role="listbox" aria-label="日期"></div>
+      <p id="travelHint" class="hint hidden"></p>
+      <div id="slots" class="slots" aria-label="時段"></div>
+      <div id="noSlots" class="empty hidden">這一天已經沒有空檔，請選其他日期。</div>
+      <div id="sel" class="sel hidden"></div>
+      <div class="hp" aria-hidden="true"><label>Website<input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div id="formErr" class="err hidden"></div>
+      <button id="submit" type="submit" class="btn">確認預約</button>
+      <p class="fine">送出後，行事曆邀請會寄到你的 Email。你的資料只用於這次諮詢的安排。</p>
+    </section>
+    </form>
+  </main>
+
+  <section id="done" class="card done hidden">
+    <div class="tick">✓</div>
+    <h2>預約成功</h2>
+    <div class="when" id="doneWhen"></div>
+    <div class="done-contact" id="doneContact"></div>
+    <div class="msg">
+      <p>預約成功了。到時候我們就從你的收入、負債、資產和每月現金流看起。不確定的可以先留白，你不用準備完整報表。</p>
+      <p>線上的話，行事曆邀請裡會有 Google Meet 連結，到點直接進來就好。面談的話，地點我會再用 Line 或信件跟你確認。</p>
+      <p>若要改期或取消，在IG或Line私訊提前跟我說一聲就好。</p>
+      <div id="meetBox" class="hidden">Google Meet 連結：<br><a id="meetLink" class="meet" href="#" target="_blank" rel="noopener"></a></div>
+      <p class="sign">保羅／被動收入研究所／所使用金融工具全部遵守<strong class="red-hl">台灣金管會合法合規</strong>之工具</p>
+    </div>
+    <div class="ig-cta">
+      <p>為了更了解我們的財商服務，請你先看完我的精選動態</p>
+      <a class="ig-btn" href="https://www.instagram.com/stories/highlights/18057909203546634/" target="_blank" rel="noopener">前往觀看 IG 精選動態</a>
+    </div>
+  </section>
+  <footer>© 保羅｜被動收入研究所</footer>
+</div>
+
+<script>
+(function () {
+  var WEEK = ['日','一','二','三','四','五','六'];
+  var MONTH_RANGES = ['5萬內','5–8萬','8–15萬','15–30萬','30萬以上'];
+  var EQUITY_RANGES = ['100萬內','100–500萬','500–1000萬','1000萬以上'];
+  var state = { days: [], date: null, hour: null, mode: 'online', busy: false,
+    ranges: { income:'', living:'', repay:'' }, incomeTypes: [], leftoverNote:'', homeEquityRange:'', concernChoice:'', decisionMakers:[] };
+  var slotsState = { status: 'idle', data: null, keepSelection: false };
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ----- 後端 API（Google Apps Script JSON API）----- */
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxqRPQt0GcJ02WothyH8jC62TMtkykc9IWODJY8EM2zDD09m7-mn9CLTU1yq8uewdSBRg/exec';
+  var REQUEST_TIMEOUT_MS = 45000;
+
+  function apiError(msg, network) {
+    var e = new Error(msg);
+    e.network = !!network;
+    return e;
+  }
+  function fetchWithTimeout(url, options) {
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = null;
+    var opts = {};
+    for (var k in options) opts[k] = options[k];
+    if (ctrl) opts.signal = ctrl.signal;
+    var p = fetch(url, opts).then(function (r) {
+      if (!r.ok) throw apiError('伺服器回應異常（' + r.status + '）', true);
+      return r.text();
+    }).then(function (txt) {
+      try { return JSON.parse(txt); }
+      catch (err) { throw apiError('伺服器回應格式不正確，請稍後再試', true); }
+    }, function () {
+      throw apiError('網路連線失敗，請確認網路後再試', true);
+    });
+    if (!ctrl) return p;
+    var timeout = new Promise(function (_, reject) {
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} reject(apiError('連線逾時，請稍後再試', true)); }, REQUEST_TIMEOUT_MS);
+    });
+    return Promise.race([p, timeout]).then(function (v) { clearTimeout(timer); return v; }, function (err) { clearTimeout(timer); throw err; });
+  }
+
+  function getAvailability(dateStr, fresh) {
+    var url = API_URL + '?api=slots';
+    if (dateStr) url += '&date=' + encodeURIComponent(dateStr);
+    if (fresh) url += '&fresh=1';
+    return fetchWithTimeout(url, { method: 'GET', redirect: 'follow' }).then(function (data) {
+      if (!data || data.ok === false) throw apiError((data && data.error) || '讀取時段失敗，請再試一次');
+      if (!data.days || Object.prototype.toString.call(data.days) !== '[object Array]') throw apiError('讀取時段失敗，請再試一次');
+      return data;
+    });
+  }
+
+  function submitBooking(payload) {
+    return fetchWithTimeout(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+  }
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function parts(ds){ var p = ds.split('-'); return { y:+p[0], m:+p[1], d:+p[2], w:new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay() }; }
+  function longDate(ds){ var t = parts(ds); return t.m + ' 月 ' + t.d + ' 日（週' + WEEK[t.w] + '）'; }
+  function fmtNT(n){ return 'NT$ ' + Math.round(n).toLocaleString('zh-TW'); }
+  function parseAmt(s, unitWan){
+    s = String(s == null ? '' : s).trim().replace(/NT\$/gi,'').replace(/,/g,'').replace(/\s/g,'');
+    if (!s) return null;
+    var wan = /萬$/.test(s);
+    if (wan) s = s.replace(/萬$/,'');
+    if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
+    var n = Number(s);
+    if (wan || unitWan) n = n * 10000;
+    return Math.round(n);
+  }
+  function monthRangeOf(n){
+    if (n == null) return '';
+    if (n <= 50000) return '5萬內';
+    if (n <= 80000) return '5–8萬';
+    if (n <= 150000) return '8–15萬';
+    if (n <= 300000) return '15–30萬';
+    return '30萬以上';
+  }
+  function equityRangeOf(n){
+    if (n == null) return '';
+    if (n <= 1000000) return '100萬內';
+    if (n <= 5000000) return '100–500萬';
+    if (n <= 10000000) return '500–1000萬';
+    return '1000萬以上';
+  }
+  function val(id){ return $(id).value.replace(/^\s+|\s+$/g,''); }
+  function yuan(id){ return parseAmt(val(id), $(id).getAttribute('data-unit') === 'wan'); }
+
+  function fillChips(box, items, current, onPick){
+    box.innerHTML = '';
+    items.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = t;
+      if (current === t) b.className = 'active';
+      b.onclick = function(){ onPick(t === current ? '' : t); };
+      box.appendChild(b);
+    });
+  }
+
+  /* ----- monthly chips + sliders ----- */
+  ['income','living','repay'].forEach(function(id){
+    var host = document.querySelector('#f-'+id+' .chips-opt[data-range="'+id+'"]');
+    fillChips(host, MONTH_RANGES, '', function(t){ pickMonthRange(id, t); });
+    $(id+'-range').addEventListener('input', function(e){
+      $(id).value = e.target.value;
+      state.ranges[id] = monthRangeOf(Number(e.target.value));
+      refreshMonthChips(id); updateCash();
+    });
+    $(id).addEventListener('input', function(){
+      var n = parseAmt($(id).value, false);
+      var r = $(id+'-range');
+      if (n == null || isNaN(n)) {
+        r.value = 0;
+        if (n == null) { /* keep range chip if they only cleared the box? */ }
+      } else {
+        if (n > Number(r.max)) r.max = Math.ceil(n / 10000) * 10000;
+        r.value = n;
+        state.ranges[id] = monthRangeOf(n);
+        refreshMonthChips(id);
+      }
+      updateCash();
+    });
+  });
+  function refreshMonthChips(id){
+    fillChips(document.querySelector('#f-'+id+' .chips-opt[data-range="'+id+'"]'), MONTH_RANGES, state.ranges[id], function(t){ pickMonthRange(id, t); });
+  }
+  function pickMonthRange(id, t){
+    // 只記錄範圍，不自動填入中間值，避免把「大約 8–15 萬」寫成精確金額
+    state.ranges[id] = t;
+    refreshMonthChips(id); updateCash();
+  }
+
+  fillChips($('equityChips'), EQUITY_RANGES, '', function(t){
+    state.homeEquityRange = t; refreshEquity();
+  });
+  function refreshEquity(){
+    fillChips($('equityChips'), EQUITY_RANGES, state.homeEquityRange, function(t){
+      state.homeEquityRange = t; refreshEquity();
+    });
+  }
+
+  $('incomeTypeChips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var v = b.getAttribute('data-v');
+    var i = state.incomeTypes.indexOf(v);
+    if (i >= 0) state.incomeTypes.splice(i, 1);
+    else state.incomeTypes.push(v);
+    state.incomeTypes = ['有公司薪轉紀錄','純收現金'].filter(function(t){ return state.incomeTypes.indexOf(t) >= 0; });
+    Array.prototype.forEach.call($('incomeTypeChips').querySelectorAll('button'), function(x){
+      x.classList.toggle('active', state.incomeTypes.indexOf(x.getAttribute('data-v')) >= 0);
+    });
+  });
+  $('leftoverNote').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var v = b.getAttribute('data-v');
+    state.leftoverNote = state.leftoverNote === v ? '' : v;
+    Array.prototype.forEach.call($('leftoverNote').querySelectorAll('button'), function(x){
+      x.classList.toggle('active', x.getAttribute('data-v') === state.leftoverNote);
+    });
+  });
+
+  function updateCash(){
+    var income = yuan('income'), living = yuan('living'), repay = yuan('repay');
+    var known = income != null && !isNaN(income);
+    var liv = (living != null && !isNaN(living)) ? living : 0;
+    var rep = (repay != null && !isNaN(repay)) ? repay : 0;
+    if (!known) {
+      $('monthly-free').textContent = 'NT$ —';
+      $('monthly-hint').textContent = '填了收入之後，這裡會算出大概還能留下多少。';
+      $('bar-spend').style.width = '0%'; $('bar-free').style.width = '0%';
+      return;
+    }
+    var free = income - liv - rep;
+    $('monthly-free').textContent = fmtNT(free);
+    $('monthly-hint').textContent = free < 0
+      ? '目前的預算超過收入，先檢查支出與還款。'
+      : ((living == null || repay == null) ? '這是依已填項目算出的預估，空白的項目先當 0。' : '這是依你輸入資料算出的預估每月餘額。');
+    var base = Math.max(income, 1), sp = Math.min(100, (liv+rep)/base*100), fr = Math.max(0, 100-sp);
+    $('bar-spend').style.width = sp+'%'; $('bar-free').style.width = fr+'%';
+  }
+
+  function wanHint(id, el){
+    var n = yuan(id);
+    if (n == null || isNaN(n)) return;
+    if (el) el.textContent = '約 ' + fmtNT(n);
+  }
+
+  function updateAssets(){
+    ['house','mortgage'].forEach(function(id){ wanHint(id, $(id+'-hint')); });
+    var house = yuan('house'), mort = yuan('mortgage');
+    var assets = ['house','deposit','stocks','policy','otherAsset'].map(yuan);
+    var debts = ['mortgage','personalLoan','carLoan','cardDebt','otherDebt'].map(yuan);
+    function sum(arr){ var s=0, any=false; arr.forEach(function(n){ if(n!=null && !isNaN(n)){ s+=n; any=true; }}); return any?s:null; }
+    var a = sum(assets), d = sum(debts);
+    var eq = (house==null && mort==null) ? null : Math.max(0, (house||0) - (mort||0));
+    $('asset-total').textContent = a==null ? '—' : fmtNT(a);
+    $('debt-total').textContent = d==null ? '—' : fmtNT(d);
+    $('net-worth').textContent = (a==null && d==null) ? '—' : fmtNT((a||0)-(d||0));
+    $('home-equity').textContent = eq==null ? '—' : fmtNT(eq);
+    if (eq != null) { state.homeEquityRange = equityRangeOf(eq); refreshEquity(); }
+  }
+  ['house','mortgage','deposit','stocks','policy','otherAsset','personalLoan','carLoan','cardDebt','otherDebt'].forEach(function(id){
+    $(id).addEventListener('input', updateAssets);
+  });
+
+  updateCash(); updateAssets();
+
+  /* ----- mode / city / concern / decision ----- */
+  Array.prototype.forEach.call(document.querySelectorAll('#mode button'), function (b) {
+    b.onclick = function () {
+      state.mode = b.getAttribute('data-v');
+      Array.prototype.forEach.call(document.querySelectorAll('#mode button'), function (x) { x.classList.toggle('active', x === b); });
+      $('cityBox').classList.toggle('hidden', state.mode !== 'inperson');
+      applyLocationFilter();
+    };
+  });
+  $('cityChips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    $('city').value = b.getAttribute('data-v');
+    Array.prototype.forEach.call($('cityChips').querySelectorAll('button'), function(x){ x.classList.toggle('active', x === b); });
+    applyLocationFilter();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#concernCards .choice'), function(b){
+    b.onclick = function(){
+      var v = b.getAttribute('data-v');
+      state.concernChoice = state.concernChoice === v ? '' : v;
+      Array.prototype.forEach.call(document.querySelectorAll('#concernCards .choice'), function(x){
+        x.classList.toggle('active', x.getAttribute('data-v') === state.concernChoice);
+      });
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#decisionChips button'), function(b){
+    b.onclick = function(){
+      var v = b.getAttribute('data-v');
+      var order = ['先生','太太','爸爸','媽媽','無'];
+      var sel = state.decisionMakers.slice();
+      if (sel.indexOf(v) >= 0) {
+        sel = sel.filter(function(x){ return x !== v; });
+      } else if (v === '無') {
+        sel = ['無'];
+      } else {
+        sel = sel.filter(function(x){ return x !== '無'; });
+        sel.push(v);
+      }
+      state.decisionMakers = order.filter(function(t){ return sel.indexOf(t) >= 0; });
+      Array.prototype.forEach.call(document.querySelectorAll('#decisionChips button'), function(x){
+        x.classList.toggle('active', state.decisionMakers.indexOf(x.getAttribute('data-v')) >= 0);
+      });
+    };
+  });
+
+  /* ----- slots: fetch starts immediately, cached for section 3 ----- */
+  function showSlotLoading() {
+    $('loading').classList.remove('hidden');
+    $('loadErr').classList.add('hidden');
+    $('dates').classList.add('hidden');
+  }
+  function showSlotError() {
+    $('loading').classList.add('hidden');
+    $('dates').classList.add('hidden');
+    $('loadErr').classList.remove('hidden');
+  }
+  function selectedCity() {
+    return ($('city') && $('city').value) || '';
+  }
+  function needsTravelBuffer() {
+    return state.mode === 'inperson' && !!selectedCity() && !/台中|臺中/.test(selectedCity());
+  }
+  function dayHours(day) {
+    if (!day) return [];
+    return needsTravelBuffer() ? (day.travelHours || []) : (day.hours || []);
+  }
+  function updateTravelHint() {
+    var el = $('travelHint');
+    if (!el) return;
+    if (needsTravelBuffer()) {
+      el.textContent = '台中以外的面談會預留前三小時坐高鐵的時間，可選時段已幫你扣掉';
+      el.classList.remove('hidden');
+    } else if (state.mode === 'inperson' && !selectedCity()) {
+      el.textContent = '若面談地點不是台中，可選時段會再扣掉前三小時的高鐵時間';
+      el.classList.remove('hidden');
+    } else {
+      el.classList.add('hidden');
+    }
+  }
+  function applyLocationFilter() {
+    if (state.date) {
+      var cur = state.days.filter(function (d) { return d.date === state.date; })[0];
+      var hours = dayHours(cur);
+      if (state.hour != null && hours.indexOf(state.hour) < 0) state.hour = null;
+      if (!hours.length) {
+        var next = state.days.filter(function (d) { return dayHours(d).length; })[0];
+        if (next) { state.date = next.date; state.hour = null; }
+      }
+    } else {
+      var first = state.days.filter(function (d) { return dayHours(d).length; })[0];
+      if (first) state.date = first.date;
+    }
+    renderDates(); renderSlots(); renderSel(); updateTravelHint();
+  }
+  function applySlotData(res, opts) {
+    opts = opts || {};
+    $('loading').classList.add('hidden');
+    $('loadErr').classList.add('hidden');
+    state.days = res.days || [];
+    var keep = opts.keepSelection && state.date;
+    if (!keep) {
+      state.date = null; state.hour = null;
+    } else if (state.hour != null) {
+      var kept = state.days.filter(function (d) { return d.date === state.date; })[0];
+      if (dayHours(kept).indexOf(state.hour) < 0) state.hour = null;
+    }
+    $('dates').classList.remove('hidden');
+    applyLocationFilter();
+  }
+  function startSlotFetch(opts) {
+    opts = opts || {};
+    if (slotsState.status === 'loading' && !opts.force) return;
+    slotsState.status = 'loading';
+    slotsState.keepSelection = !!opts.keepSelection;
+    showSlotLoading();
+    requestSlots(false, !!opts.fresh);
+  }
+  function requestSlots(isAutoRetry, fresh) {
+    getAvailability('', !!fresh).then(function (res) {
+      slotsState.status = 'ready';
+      slotsState.data = res;
+      applySlotData(res, { keepSelection: slotsState.keepSelection });
+    }, function () {
+      if (!isAutoRetry) { requestSlots(true, fresh); return; }
+      slotsState.status = 'error';
+      showSlotError();
+    });
+  }
+  // 頁面一載入就在背景抓時段，填表時就能跑完
+  startSlotFetch();
+  if ($('retrySlots')) $('retrySlots').addEventListener('click', function () {
+    startSlotFetch({ force: true, fresh: true, keepSelection: !!state.date });
+  });
+
+  function renderDates() {
+    var box = $('dates'); box.innerHTML = '';
+    state.days.forEach(function (day) {
+      var t = parts(day.date), n = dayHours(day).length;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'date' + (n ? '' : ' off') + (state.date === day.date ? ' active' : '');
+      b.setAttribute('data-date', day.date);
+      b.innerHTML = '<div class="w">週' + WEEK[t.w] + '</div><div class="d">' + t.d + '</div><div class="m">' + t.m + ' 月</div><div class="n">' + (n ? '剩 ' + n + ' 時段' : '已滿') + '</div>';
+      b.onclick = function () { pickDate(day.date); };
+      box.appendChild(b);
+    });
+  }
+  function renderSlots() {
+    var box = $('slots'); box.innerHTML = '';
+    $('noSlots').classList.add('hidden');
+    if (!state.date) return;
+    var day = state.days.filter(function (d) { return d.date === state.date; })[0];
+    var hours = dayHours(day);
+    if (!day || !hours.length) {
+      var msg = $('noSlots');
+      msg.classList.remove('hidden');
+      if (needsTravelBuffer() && day && day.hours && day.hours.length) {
+        msg.textContent = '這一天前三小時還有行程，台中以外的面談需要預留高鐵時間，請選其他日期';
+      } else {
+        msg.textContent = '這一天已經沒有空檔，請選其他日期。';
+      }
+      return;
+    }
+    hours.forEach(function (h) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slot' + (state.hour === h ? ' active' : '');
+      b.innerHTML = pad(h) + ':00<small>至 ' + pad(h + 1) + ':00</small>';
+      b.onclick = function () { pickHour(h); };
+      box.appendChild(b);
+    });
+  }
+  function renderSel() {
+    var s = $('sel');
+    if (state.date && state.hour != null) {
+      s.textContent = '已選：' + longDate(state.date) + ' ' + pad(state.hour) + ':00–' + pad(state.hour + 1) + ':00（台北時間）';
+      s.classList.remove('hidden');
+    } else { s.classList.add('hidden'); }
+  }
+  function pickDate(ds) {
+    state.date = ds; state.hour = null;
+    renderDates(); renderSlots(); renderSel(); updateTravelHint();
+    // 先顯示快取，再在背景確認該日最新空檔
+    getAvailability(ds, false).then(function (res) {
+      if (!res || !res.days || !res.days[0] || state.date !== ds) return;
+      state.days = state.days.map(function (d) { return d.date === ds ? res.days[0] : d; });
+      if (slotsState.data) slotsState.data.days = state.days;
+      if (state.hour != null && dayHours(res.days[0]).indexOf(state.hour) < 0) state.hour = null;
+      renderDates(); renderSlots(); renderSel(); updateTravelHint();
+    }, function () { /* 背景更新失敗時保留目前顯示的快取 */ });
+  }
+  function pickHour(h) {
+    state.hour = h; renderSlots(); renderSel();
+  }
+
+  function fieldForError(msg) {
+    if (/姓名/.test(msg)) return $('name');
+    if (/Line ID/.test(msg)) return $('lineId');
+    if (/所在縣市/.test(msg)) return $('residence');
+    if (/職業別/.test(msg)) return $('occupation');
+    if (/Email/.test(msg)) return $('email');
+    if (/地點/.test(msg)) return $('city');
+    if (/釐清/.test(msg)) return $('concernCards');
+    if (/金額/.test(msg)) return $('f-income');
+    if (/日期|時段/.test(msg)) return $('slotSection');
+    return $('formErr');
+  }
+  function showErr(msg) {
+    var e = $('formErr'); e.textContent = msg; e.classList.remove('hidden');
+    var target = fieldForError(msg) || e;
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (target && target.focus) { try { target.focus({ preventScroll: true }); } catch (err) {} }
+  }
+
+  function moneyOrBlank(id){
+    var n = yuan(id);
+    if (n == null) return '';
+    if (isNaN(n)) return 'bad';
+    return n;
+  }
+
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (state.busy) return;
+    $('formErr').classList.add('hidden');
+    var moneyIds = ['income','living','repay','house','mortgage','deposit','stocks','policy','otherAsset','personalLoan','carLoan','cardDebt','otherDebt'];
+    var money = {};
+    for (var i = 0; i < moneyIds.length; i++) {
+      var v = moneyOrBlank(moneyIds[i]);
+      if (v === 'bad') return showErr('請檢查金額格式（可留白，或填數字／萬）');
+      money[moneyIds[i]] = v;
+    }
+    var leftover = null;
+    if (money.income !== '') leftover = money.income - (money.living === '' ? 0 : money.living) - (money.repay === '' ? 0 : money.repay);
+    var p = {
+      date: state.date, hour: state.hour, name: val('name'), lineId: val('lineId'),
+      residence: val('residence'), occupation: val('occupation'), email: val('email'),
+      mode: state.mode, city: val('city'), website: val('website'),
+      income: money.income, living: money.living, repay: money.repay, leftover: leftover == null ? '' : leftover,
+      incomeRange: state.ranges.income, livingRange: state.ranges.living, repayRange: state.ranges.repay,
+      leftoverNote: state.leftoverNote, incomeTypes: state.incomeTypes.slice(),
+      house: money.house, mortgage: money.mortgage, houseDetail: val('houseDetail'),
+      deposit: money.deposit, stocks: money.stocks, policy: money.policy, otherAsset: money.otherAsset,
+      personalLoan: money.personalLoan, carLoan: money.carLoan, cardDebt: money.cardDebt, otherDebt: money.otherDebt,
+      homeEquityRange: state.homeEquityRange,
+      concernChoice: state.concernChoice, concernText: val('concernText'), decisionMaker: state.decisionMakers.slice()
+    };
+    if (!p.name) return showErr('請填姓名');
+    if (!p.lineId) return showErr('請填 Line ID');
+    if (!p.residence) return showErr('請填所在縣市');
+    if (!p.occupation) return showErr('請填職業別');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) return showErr('請填正確的 Email');
+    if (p.mode === 'inperson' && !p.city) return showErr('面談請選擇方便的地點');
+    if (!p.concernChoice && !p.concernText) return showErr('請選擇或填寫最想釐清的問題');
+    if (slotsState.status === 'loading') return showErr('時段還在載入，請稍候再送出');
+    if (slotsState.status === 'error') return showErr('時段還沒載入成功，請先按「再試一次」');
+    if (!p.date || p.hour == null) return showErr('請選擇日期與時段');
+    state.busy = true; var btn = $('submit'); btn.disabled = true; btn.textContent = '送出中…';
+    function doneSubmitting() {
+      state.busy = false; btn.disabled = false; btn.textContent = '確認預約';
+    }
+    submitBooking(p).then(function (res) {
+      doneSubmitting();
+      if (res && res.ok) { finish(p, res); }
+      else {
+        showErr((res && res.error) || '送出失敗，請再試一次');
+        if (res && res.refresh) startSlotFetch({ force: true, fresh: true, keepSelection: true });
+      }
+    }, function (err) {
+      doneSubmitting();
+      showErr(((err && err.message) ? err.message + '。' : '') + '若一直失敗，請稍後再送出一次，或直接私訊保羅。');
+    });
+  });
+
+  function finish(p, res) {
+    $('heroForm').classList.add('hidden');
+    $('heroDone').classList.remove('hidden');
+    $('booking').classList.add('hidden');
+    $('doneWhen').textContent = longDate(p.date) + ' ' + pad(p.hour) + ':00–' + pad(p.hour + 1) + ':00（台北時間）';
+    var dc = $('doneContact'); dc.textContent = '';
+    [['Line ID', p.lineId], ['所在縣市', p.residence], ['職業別', p.occupation]].forEach(function (item) {
+      var div = document.createElement('div');
+      div.textContent = item[0] + '：' + item[1];
+      dc.appendChild(div);
+    });
+    if (res.meetLink) { $('meetLink').textContent = res.meetLink; $('meetLink').href = res.meetLink; $('meetBox').classList.remove('hidden'); }
+    $('done').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+})();
+</script>
+</body>
+</html>
