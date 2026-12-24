@@ -273,6 +273,15 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
           <div class="amt"><input id="cardDebt" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div></div>
         <div class="field"><label for="otherDebt">其他貸款餘額</label>
           <div class="amt"><input id="otherDebt" type="text" inputmode="decimal" placeholder="可留白" data-unit="wan"><span class="unit">萬</span></div></div>
+        <div class="field">
+          <label class="income-type-lab">信用狀況（可複選，可不選）</label>
+          <div class="chips-opt" id="creditStatusChips">
+            <button type="button" data-v="協商">協商</button>
+            <button type="button" data-v="更生">更生</button>
+            <button type="button" data-v="警示戶">警示戶</button>
+            <button type="button" data-v="告誡戶">告誡戶</button>
+          </div>
+        </div>
       </div>
       <div class="stats">
         <div class="stat"><small>已填資產估值合計</small><strong id="asset-total">—</strong></div>
@@ -352,7 +361,7 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
   var MONTH_RANGES = ['5萬內','5–8萬','8–15萬','15–30萬','30萬以上'];
   var EQUITY_RANGES = ['100萬內','100–500萬','500–1000萬','1000萬以上'];
   var state = { days: [], date: null, hour: null, mode: 'online', busy: false,
-    ranges: { income:'', living:'', repay:'' }, incomeTypes: [], leftoverNote:'', homeEquityRange:'', concernChoice:'', decisionMakers:[] };
+    ranges: { income:'', living:'', repay:'' }, incomeTypes: [], leftoverNote:'', homeEquityRange:'', concernChoice:'', decisionMakers:[], creditStatus:[] };
   var slotsState = { status: 'idle', data: null, keepSelection: false };
   var $ = function (id) { return document.getElementById(id); };
 
@@ -501,6 +510,17 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
     state.incomeTypes = ['有公司薪轉紀錄','純收現金'].filter(function(t){ return state.incomeTypes.indexOf(t) >= 0; });
     Array.prototype.forEach.call($('incomeTypeChips').querySelectorAll('button'), function(x){
       x.classList.toggle('active', state.incomeTypes.indexOf(x.getAttribute('data-v')) >= 0);
+    });
+  });
+  $('creditStatusChips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var v = b.getAttribute('data-v');
+    var i = state.creditStatus.indexOf(v);
+    if (i >= 0) state.creditStatus.splice(i, 1);
+    else state.creditStatus.push(v);
+    state.creditStatus = ['協商','更生','警示戶','告誡戶'].filter(function(t){ return state.creditStatus.indexOf(t) >= 0; });
+    Array.prototype.forEach.call($('creditStatusChips').querySelectorAll('button'), function(x){
+      x.classList.toggle('active', state.creditStatus.indexOf(x.getAttribute('data-v')) >= 0);
     });
   });
   $('leftoverNote').addEventListener('click', function(e){
@@ -802,7 +822,8 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
       deposit: money.deposit, stocks: money.stocks, policy: money.policy, otherAsset: money.otherAsset,
       personalLoan: money.personalLoan, carLoan: money.carLoan, cardDebt: money.cardDebt, otherDebt: money.otherDebt,
       homeEquityRange: state.homeEquityRange,
-      concernChoice: state.concernChoice, concernText: val('concernText'), decisionMaker: state.decisionMakers.slice()
+      concernChoice: state.concernChoice, concernText: val('concernText'), decisionMaker: state.decisionMakers.slice(),
+      creditStatus: state.creditStatus.slice()
     };
     if (!p.name) return showErr('請填姓名');
     if (!p.lineId) return showErr('請填 Line ID');
