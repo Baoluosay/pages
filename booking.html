@@ -128,6 +128,8 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
   .stat strong{font-size:16px}
   input[type=text],input[type=tel],input[type=email],input[type=number],textarea{font-size:16px}
 }
+.switch-online{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;border:1px solid var(--accent);background:#fffaed;color:#8a5d14;font:700 12px 'Noto Sans TC',sans-serif;cursor:pointer;vertical-align:middle}
+.date.onsite:not(.off){border-color:#d8b371;background:#fffdf7}
 </style>
 </head>
 <body>
@@ -179,9 +181,9 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
       <div class="field hidden" id="cityBox">
         <label>方便的地點<span class="req">*</span></label>
         <div class="chips-opt" id="cityChips">
-          <button type="button" data-v="台北車站附近">台北車站附近</button>
-          <button type="button" data-v="興富發博克萊">興富發博克萊</button>
-          <button type="button" data-v="高雄左營高鐵">高雄左營高鐵</button>
+          <button type="button" data-v="台北車站附近">台北車站附近（駐點日）</button>
+          <button type="button" data-v="興富發博克萊">台中｜興富發博克萊</button>
+          <button type="button" data-v="高雄左營高鐵">高雄左營高鐵（駐點日）</button>
         </div>
         <input id="city" name="city" type="hidden">
       </div>
@@ -360,7 +362,7 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
   var WEEK = ['日','一','二','三','四','五','六'];
   var MONTH_RANGES = ['5萬內','5–8萬','8–15萬','15–30萬','30萬以上'];
   var EQUITY_RANGES = ['100萬內','100–500萬','500–1000萬','1000萬以上'];
-  var state = { days: [], date: null, hour: null, mode: 'online', busy: false,
+  var state = { days: [], onsiteDays: { taipei: [], kaohsiung: [] }, date: null, hour: null, minute: 0, mode: 'online', busy: false,
     ranges: { income:'', living:'', repay:'' }, incomeTypes: [], leftoverNote:'', homeEquityRange:'', concernChoice:'', decisionMakers:[], creditStatus:[] };
   var slotsState = { status: 'idle', data: null, keepSelection: false };
   var $ = function (id) { return document.getElementById(id); };
@@ -636,21 +638,81 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
   function selectedCity() {
     return ($('city') && $('city').value) || '';
   }
-  function needsTravelBuffer() {
-    return state.mode === 'inperson' && !!selectedCity() && !/台中|臺中|興富發博克萊|博克萊/.test(selectedCity());
+  function selectedOnsiteCity() {
+    if (state.mode !== 'inperson') return null;
+    var c = selectedCity();
+    if (/台北|臺北/.test(c)) return 'taipei';
+    if (/高雄/.test(c)) return 'kaohsiung';
+    return null;
   }
-  function dayHours(day) {
+  function needsTravelBuffer() {
+    if (state.mode !== 'inperson' || !selectedCity()) return false;
+    if (/台中|臺中|興富發博克萊|博克萊/.test(selectedCity())) return false;
+    if (selectedOnsiteCity()) return false;
+    return true;
+  }
+  function parseSlotKey(s) {
+    if (typeof s === 'number') return { hour: s, minute: 0, key: pad(s) + ':00' };
+    var p = String(s).split(':');
+    var hh = parseInt(p[0], 10), mm = parseInt(p[1] || '0', 10);
+    return { hour: hh, minute: mm, key: pad(hh) + ':' + pad(mm) };
+  }
+  function formatSlotRange(hour, minute) {
+    var startMin = hour * 60 + (minute || 0);
+    var endMin = (startMin + 60) % (24 * 60);
+    return pad(Math.floor(startMin / 60)) + ':' + pad(startMin % 60) + '–' + pad(Math.floor(endMin / 60)) + ':' + pad(endMin % 60);
+  }
+  function daySlots(day) {
     if (!day) return [];
-    return needsTravelBuffer() ? (day.travelHours || []) : (day.hours || []);
+    var oc = selectedOnsiteCity();
+    if (oc) {
+      if (day.onsiteCity !== oc) return [];
+      return (day.onsiteSlots || []).map(parseSlotKey);
+    }
+    var arr = needsTravelBuffer() ? (day.travelHours || []) : (day.hours || []);
+    return arr.map(parseSlotKey);
+  }
+  function hasSelectedSlot(slots) {
+    if (state.hour == null) return false;
+    var curKey = pad(state.hour) + ':' + pad(state.minute || 0);
+    return slots.some(function (x) { return x.key === curKey; });
+  }
+  function switchToOnline() {
+    state.mode = 'online';
+    Array.prototype.forEach.call(document.querySelectorAll('#mode button'), function (x) {
+      x.classList.toggle('active', x.getAttribute('data-v') === 'online');
+    });
+    $('cityBox').classList.add('hidden');
+    applyLocationFilter();
+  }
+  function shortDateMD(ds) {
+    var t = parts(ds);
+    return t.m + '/' + t.d + '（週' + WEEK[t.w] + '）';
   }
   function updateTravelHint() {
     var el = $('travelHint');
     if (!el) return;
-    if (needsTravelBuffer()) {
-      el.textContent = '台中以外的面談會預留前三小時坐高鐵的時間，可選時段已幫你扣掉';
+    var oc = selectedOnsiteCity();
+    el.innerHTML = '';
+    if (oc) {
+      var cityName = oc === 'taipei' ? '台北' : '高雄';
+      var list = (state.onsiteDays && state.onsiteDays[oc]) ? state.onsiteDays[oc] : [];
+      var span = document.createElement('span');
+      if (list.length) {
+        span.textContent = cityName + '面談僅開放指定駐點日（近期開放：' + list.slice(0, 4).map(shortDateMD).join('、') + '）。若日期不方便，也可以先約線上';
+      } else {
+        span.textContent = '未來 30 天內暫無' + cityName + '駐點日，建議先約線上（Google Meet），一樣 1 小時完整整理';
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'switch-online';
+      btn.textContent = '改約線上';
+      btn.onclick = switchToOnline;
+      el.appendChild(span);
+      el.appendChild(btn);
       el.classList.remove('hidden');
     } else if (state.mode === 'inperson' && !selectedCity()) {
-      el.textContent = '若面談地點不是台中，可選時段會再扣掉前三小時的高鐵時間';
+      el.textContent = '台中面談隨時可約；台北、高雄面談僅開放指定駐點日（也可隨時約線上）';
       el.classList.remove('hidden');
     } else {
       el.classList.add('hidden');
@@ -659,29 +721,37 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
   function applyLocationFilter() {
     if (state.date) {
       var cur = state.days.filter(function (d) { return d.date === state.date; })[0];
-      var hours = dayHours(cur);
-      if (state.hour != null && hours.indexOf(state.hour) < 0) state.hour = null;
-      if (!hours.length) {
-        var next = state.days.filter(function (d) { return dayHours(d).length; })[0];
-        if (next) { state.date = next.date; state.hour = null; }
+      var slots = daySlots(cur);
+      if (!hasSelectedSlot(slots)) { state.hour = null; state.minute = 0; }
+      if (!slots.length) {
+        var next = state.days.filter(function (d) { return daySlots(d).length; })[0];
+        if (next) { state.date = next.date; state.hour = null; state.minute = 0; }
+        else { state.date = null; state.hour = null; state.minute = 0; }
       }
     } else {
-      var first = state.days.filter(function (d) { return dayHours(d).length; })[0];
+      var first = state.days.filter(function (d) { return daySlots(d).length; })[0];
       if (first) state.date = first.date;
     }
     renderDates(); renderSlots(); renderSel(); updateTravelHint();
+    if (state.date) {
+      var activeBtn = $('dates').querySelector('button[data-date="' + state.date + '"]');
+      if (activeBtn && activeBtn.scrollIntoView) {
+        try { activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+      }
+    }
   }
   function applySlotData(res, opts) {
     opts = opts || {};
     $('loading').classList.add('hidden');
     $('loadErr').classList.add('hidden');
     state.days = res.days || [];
+    state.onsiteDays = res.onsiteDays || { taipei: [], kaohsiung: [] };
     var keep = opts.keepSelection && state.date;
     if (!keep) {
-      state.date = null; state.hour = null;
+      state.date = null; state.hour = null; state.minute = 0;
     } else if (state.hour != null) {
       var kept = state.days.filter(function (d) { return d.date === state.date; })[0];
-      if (dayHours(kept).indexOf(state.hour) < 0) state.hour = null;
+      if (!hasSelectedSlot(daySlots(kept))) { state.hour = null; state.minute = 0; }
     }
     $('dates').classList.remove('hidden');
     applyLocationFilter();
@@ -713,13 +783,16 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
 
   function renderDates() {
     var box = $('dates'); box.innerHTML = '';
+    var oc = selectedOnsiteCity();
     state.days.forEach(function (day) {
-      var t = parts(day.date), n = dayHours(day).length;
+      var t = parts(day.date), n = daySlots(day).length;
+      var isOnsiteMatch = oc && day.onsiteCity === oc;
+      var subText = n ? ('剩 ' + n + ' 時段') : (oc && !isOnsiteMatch ? '非駐點日' : '已滿');
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'date' + (n ? '' : ' off') + (state.date === day.date ? ' active' : '');
+      b.className = 'date' + (n ? '' : ' off') + (isOnsiteMatch ? ' onsite' : '') + (state.date === day.date ? ' active' : '');
       b.setAttribute('data-date', day.date);
-      b.innerHTML = '<div class="w">週' + WEEK[t.w] + '</div><div class="d">' + t.d + '</div><div class="m">' + t.m + ' 月</div><div class="n">' + (n ? '剩 ' + n + ' 時段' : '已滿') + '</div>';
+      b.innerHTML = '<div class="w">週' + WEEK[t.w] + '</div><div class="d">' + t.d + '</div><div class="m">' + t.m + ' 月</div><div class="n">' + subText + '</div>';
       b.onclick = function () { pickDate(day.date); };
       box.appendChild(b);
     });
@@ -727,49 +800,62 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
   function renderSlots() {
     var box = $('slots'); box.innerHTML = '';
     $('noSlots').classList.add('hidden');
-    if (!state.date) return;
+    var oc = selectedOnsiteCity();
+    if (!state.date) {
+      if (oc && slotsState.status === 'ready') {
+        var msg0 = $('noSlots');
+        var cn = oc === 'taipei' ? '台北' : '高雄';
+        msg0.textContent = '未來 30 天內目前沒有可預約的' + cn + '駐點日，建議改約「線上（Google Meet）」。';
+        msg0.classList.remove('hidden');
+      }
+      return;
+    }
     var day = state.days.filter(function (d) { return d.date === state.date; })[0];
-    var hours = dayHours(day);
-    if (!day || !hours.length) {
+    var slots = daySlots(day);
+    if (!day || !slots.length) {
       var msg = $('noSlots');
       msg.classList.remove('hidden');
-      if (needsTravelBuffer() && day && day.hours && day.hours.length) {
-        msg.textContent = '這一天前三小時還有行程，台中以外的面談需要預留高鐵時間，請選其他日期';
+      if (oc) {
+        var cityLabel = oc === 'taipei' ? '台北' : '高雄';
+        msg.textContent = '這一天不是' + cityLabel + '駐點日或已約滿，請選擇其他駐點日，或改約線上（Google Meet）。';
       } else {
         msg.textContent = '這一天已經沒有空檔，請選其他日期。';
       }
       return;
     }
-    hours.forEach(function (h) {
+    slots.forEach(function (sl) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'slot' + (state.hour === h ? ' active' : '');
-      b.innerHTML = pad(h) + ':00<small>至 ' + pad(h + 1) + ':00</small>';
-      b.onclick = function () { pickHour(h); };
+      var isAct = state.hour === sl.hour && (state.minute || 0) === sl.minute;
+      var endMin = (sl.hour * 60 + sl.minute + 60) % (24 * 60);
+      b.className = 'slot' + (isAct ? ' active' : '');
+      b.innerHTML = sl.key + '<small>至 ' + pad(Math.floor(endMin / 60)) + ':' + pad(endMin % 60) + '</small>';
+      b.onclick = function () { pickSlot(sl.hour, sl.minute); };
       box.appendChild(b);
     });
   }
   function renderSel() {
     var s = $('sel');
     if (state.date && state.hour != null) {
-      s.textContent = '已選：' + longDate(state.date) + ' ' + pad(state.hour) + ':00–' + pad(state.hour + 1) + ':00（台北時間）';
+      s.textContent = '已選：' + longDate(state.date) + ' ' + formatSlotRange(state.hour, state.minute || 0) + '（台北時間）';
       s.classList.remove('hidden');
     } else { s.classList.add('hidden'); }
   }
   function pickDate(ds) {
-    state.date = ds; state.hour = null;
+    state.date = ds; state.hour = null; state.minute = 0;
     renderDates(); renderSlots(); renderSel(); updateTravelHint();
     // 先顯示快取，再在背景確認該日最新空檔
     getAvailability(ds, false).then(function (res) {
       if (!res || !res.days || !res.days[0] || state.date !== ds) return;
       state.days = state.days.map(function (d) { return d.date === ds ? res.days[0] : d; });
       if (slotsState.data) slotsState.data.days = state.days;
-      if (state.hour != null && dayHours(res.days[0]).indexOf(state.hour) < 0) state.hour = null;
+      if (res.onsiteDays) state.onsiteDays = res.onsiteDays;
+      if (state.hour != null && !hasSelectedSlot(daySlots(res.days[0]))) { state.hour = null; state.minute = 0; }
       renderDates(); renderSlots(); renderSel(); updateTravelHint();
     }, function () { /* 背景更新失敗時保留目前顯示的快取 */ });
   }
-  function pickHour(h) {
-    state.hour = h; renderSlots(); renderSel();
+  function pickSlot(h, m) {
+    state.hour = h; state.minute = m || 0; renderSlots(); renderSel();
   }
 
   function fieldForError(msg) {
@@ -812,7 +898,7 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
     var leftover = null;
     if (money.income !== '') leftover = money.income - (money.living === '' ? 0 : money.living) - (money.repay === '' ? 0 : money.repay);
     var p = {
-      date: state.date, hour: state.hour, name: val('name'), lineId: val('lineId'),
+      date: state.date, hour: state.hour, minute: state.minute || 0, name: val('name'), lineId: val('lineId'),
       residence: val('residence'), occupation: val('occupation'), email: val('email'),
       mode: state.mode, city: val('city'), website: val('website'),
       income: money.income, living: money.living, repay: money.repay, leftover: leftover == null ? '' : leftover,
@@ -856,7 +942,7 @@ footer{text-align:center;color:#8e806d;font-size:12px;margin-top:6px}
     $('heroForm').classList.add('hidden');
     $('heroDone').classList.remove('hidden');
     $('booking').classList.add('hidden');
-    $('doneWhen').textContent = longDate(p.date) + ' ' + pad(p.hour) + ':00–' + pad(p.hour + 1) + ':00（台北時間）';
+    $('doneWhen').textContent = longDate(p.date) + ' ' + formatSlotRange(p.hour, p.minute || 0) + '（台北時間）';
     var dc = $('doneContact'); dc.textContent = '';
     [['Line ID', p.lineId], ['所在縣市', p.residence], ['職業別', p.occupation]].forEach(function (item) {
       var div = document.createElement('div');
